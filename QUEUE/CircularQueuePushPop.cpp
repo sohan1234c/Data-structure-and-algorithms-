@@ -27,7 +27,7 @@ void push(int item)
 
    /*3*/
 
-    else if(rear==-1)
+    else if(rear==n-1)
     {
         rear = 0;
     }
@@ -88,8 +88,9 @@ void showQ()         //for showing array
 int main()
 {
     push(10);
-    push(100);
-    push(1000);
+    push(2);
+    push(3);
+    push(4);
     pop();
     showQ();
     

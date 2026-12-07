@@ -23,7 +23,7 @@ void tower(int n, int A, int B, int C,int& count)
 int main()
 {
     int count = 0;
-    tower(5, 1, 2, 3,count);
+    tower(4, 1, 2, 3,count);
     cout << "Minimum move : " << count << endl;
 
     return 0;
