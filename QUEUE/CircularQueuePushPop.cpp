@@ -76,7 +76,7 @@ void pop()
     }
 }
 
-void showQ()
+void showQ()         //for showing array
 {
     for (int i = 0; i < n;i++)
     {
