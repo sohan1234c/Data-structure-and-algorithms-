@@ -17,3 +17,5 @@ int main() {
     cout<<index(5)<<endl;
     return 0;
 }
+
+

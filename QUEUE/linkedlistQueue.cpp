@@ -273,36 +273,88 @@
 
 
 
-#include <bits/stdc++.h>
-using namespace std;
+// #include <bits/stdc++.h>
+// using namespace std;
 
 
-  class node{
-    public:
-        int data;
-        node *next;
+//   class node{
+//     public:
+//         int data;
+//         node *next;
 
-        node(int item)
-        {
-            data = item;
-            next = NULL;
-        }
-  };
+//         node(int item)
+//         {
+//             data = item;
+//             next = NULL;
+//         }
+//   };
 
-  class Myqueue{
-      node *front = NULL;
-      node *rear = NULL;
+//   class Myqueue{
+//       node *front = NULL;
+//       node *rear = NULL;
      
-      Myqueue()
-      {
-          front = NULL;
-          rear = NULL;
-      }
+//       Myqueue()
+//       {
+//           front = NULL;
+//           rear = NULL;
+//       }
 
 
       
-  };
-int main() {
+//   };
+// int main() {
     
+//     return 0;
+// }
+
+
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    string s;
+    cin >> s;
+
+    stack<char> st;
+
+    for (int i = 0; i < s.length(); i++)
+    {
+        char ch = s[i];
+
+        if (ch == '(' || ch == '{' || ch == '[')
+        {
+            st.push(ch);
+        }
+        else
+        {
+            if (st.empty())
+            {
+                cout << "Invalid";
+                return 0;
+            }
+
+            char top = st.top();
+
+            if ((ch == ')' && top == '(') ||
+                (ch == '}' && top == '{') ||
+                (ch == ']' && top == '['))
+            {
+                st.pop();
+            }
+            else
+            {
+                cout << "Invalid";
+                return 0;
+            }
+        }
+    }
+
+    if (st.empty())
+        cout << "Valid";
+    else
+        cout << "Invalid";
+
     return 0;
 }
