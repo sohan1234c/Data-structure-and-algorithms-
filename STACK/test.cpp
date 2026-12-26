@@ -1,42 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
-      
 
-int arr[5];
-int n = 5;
-int top=-1;
- void push(int item)
- {
-    if(top==n-1)
+struct node
+{
+
+    int data;
+    node *next;
+};
+node *top = NULL;
+void push(int item)
+{
+    node *newnode = new node();
+    newnode->data = item;
+    newnode->next = top;
+    top = newnode;
+}
+
+void pop()
+{
+    if (top == NULL)
     {
-        cout << "Overflow" << endl;
+        cout << "Stuck is empty";
         return;
     }
-    top++;
-    arr[top] = item;
- }
- void pop()
- {
-    if(top==-1)
-    {
-        cout << "*Underflow" << endl;
-        return;
-    }
-    top--;
-   
- }
 
-int main() {
-     push(20);
+    node *temp = top;
+    top = top->next;
+    delete temp;
+}
+
+int main()
+{
+    push(10);
+    push(20);
     push(30);
     push(40);
-    push(50);
-    push(60);
     pop();
-
-    cout << arr[top] << endl;
-
-    
-    return 0;
+    cout << "TOP = " << top->data << endl;
     return 0;
 }
